@@ -1,0 +1,65 @@
+<Window x:Class="ClinicManager.Dialogs.MedicalRecordDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Медицинская запись о приёме" Width="640" Height="720"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Завершить приём" IsDefault="True" Click="SaveButton_Click"/>
+            <Button Content="Отмена" IsCancel="True" Margin="0" Style="{StaticResource LightButton}"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,10,0">
+                <Border Background="{StaticResource PrimaryLightBrush}" Padding="10" CornerRadius="4" Margin="0,0,0,10">
+                    <TextBlock x:Name="HeaderText" TextWrapping="Wrap"/>
+                </Border>
+
+                <TextBlock Text="Жалобы *"/>
+                <TextBox x:Name="ComplaintsBox" Margin="0,2,0,8" MaxLength="500" TextWrapping="Wrap" AcceptsReturn="True" Height="52"/>
+                <TextBlock Text="Данные осмотра"/>
+                <TextBox x:Name="ExaminationBox" Margin="0,2,0,8" MaxLength="500" TextWrapping="Wrap" AcceptsReturn="True" Height="52"/>
+                <TextBlock Text="Диагноз (МКБ-10) *"/>
+                <ComboBox x:Name="DiagnosisBox" Margin="0,2,0,8" DisplayMemberPath="Display"/>
+                <TextBlock Text="Назначенное лечение *"/>
+                <TextBox x:Name="TreatmentBox" Margin="0,2,0,8" MaxLength="500" TextWrapping="Wrap" AcceptsReturn="True" Height="52"/>
+                <TextBlock Text="Рекомендации"/>
+                <TextBox x:Name="RecommendationsBox" Margin="0,2,0,12" MaxLength="500" TextWrapping="Wrap" AcceptsReturn="True" Height="52"/>
+
+                <TextBlock Text="Назначение препарата (необязательно)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <ComboBox x:Name="MedicationBox" Margin="0,0,0,6" DisplayMemberPath="Display"/>
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="140"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Дозировка и схема приёма"/>
+                        <TextBox x:Name="DosageBox" Margin="0,2,0,0" MaxLength="100"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Курс, дней"/>
+                        <TextBox x:Name="DaysBox" Margin="0,2,0,0" Text="7" PreviewTextInput="Integer_PreviewTextInput"/>
+                    </StackPanel>
+                </Grid>
+
+                <CheckBox x:Name="PayBox" Content="Принять оплату за приём" IsChecked="True" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="160"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Способ оплаты"/>
+                        <ComboBox x:Name="MethodBox" Margin="0,2,0,0" DisplayMemberPath="MethodName"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Сумма, ₽"/>
+                        <TextBox x:Name="AmountBox" Margin="0,2,0,0" PreviewTextInput="Decimal_PreviewTextInput"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

@@ -1,0 +1,33 @@
+<UserControl x:Class="ClinicManager.Views.PatientsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="0,10,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,10">
+            <StackPanel x:Name="ButtonPanel" Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Content="Добавить" Click="AddButton_Click"/>
+                <Button Content="Изменить" Click="EditButton_Click"/>
+                <Button Content="Удалить" Style="{StaticResource DangerButton}" Margin="0" Click="DeleteButton_Click"/>
+            </StackPanel>
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBox x:Name="SearchBox" Width="320" Height="30" HorizontalAlignment="Left"
+                     ToolTip="ФИО, телефон, номер полиса или адрес" TextChanged="SearchBox_TextChanged"/>
+        </DockPanel>
+        <DataGrid x:Name="PatientsGrid" Grid.Row="1" MouseDoubleClick="PatientsGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*"/>
+                <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate, StringFormat=dd.MM.yyyy}" Width="130"/>
+                <DataGridTextColumn Header="Возраст" Binding="{Binding Age}" Width="80"/>
+                <DataGridTextColumn Header="Пол" Binding="{Binding Gender}" Width="50"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="150"/>
+                <DataGridTextColumn Header="Полис ОМС" Binding="{Binding PolicyNumber}" Width="160"/>
+                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="2*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock x:Name="CountText" Grid.Row="2" Margin="0,8,0,0" Foreground="{StaticResource MutedBrush}"/>
+    </Grid>
+</UserControl>

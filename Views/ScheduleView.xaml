@@ -1,0 +1,71 @@
+<UserControl x:Class="ClinicManager.Views.ScheduleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="0,10,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель выбора даты -->
+        <WrapPanel Grid.Row="0" Margin="0,0,0,6">
+            <Button Content="◀" Padding="10,4" Style="{StaticResource LightButton}" Click="PrevDay_Click" ToolTip="Предыдущий день"/>
+            <DatePicker x:Name="DatePick" Width="140" Margin="0,0,8,0" VerticalContentAlignment="Center"
+                        SelectedDateChanged="DatePick_SelectedDateChanged"/>
+            <Button Content="▶" Padding="10,4" Style="{StaticResource LightButton}" Click="NextDay_Click" ToolTip="Следующий день"/>
+            <Button Content="Сегодня" Click="Today_Click"/>
+            <Button Content="Обновить" Style="{StaticResource LightButton}" Click="Refresh_Click"/>
+            <TextBlock x:Name="DayText" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold" Margin="8,0,0,0"/>
+        </WrapPanel>
+
+        <!-- Легенда -->
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+            <Border Width="14" Height="14" Background="#D6EAF8" BorderBrush="#2E86C1" BorderThickness="1" Margin="0,0,4,0"/>
+            <TextBlock Text="Запланирован" Margin="0,0,14,0" FontSize="12"/>
+            <Border Width="14" Height="14" Background="#D5F0DA" BorderBrush="#2E8B57" BorderThickness="1" Margin="0,0,4,0"/>
+            <TextBlock Text="Подтверждён" Margin="0,0,14,0" FontSize="12"/>
+            <Border Width="14" Height="14" Background="#E3E6E6" BorderBrush="#8A9A9C" BorderThickness="1" Margin="0,0,4,0"/>
+            <TextBlock Text="Завершён" Margin="0,0,14,0" FontSize="12"/>
+            <Border Width="14" Height="14" Background="#F6D5D0" BorderBrush="#B3402F" BorderThickness="1" Margin="0,0,4,0"/>
+            <TextBlock Text="Неявка" Margin="0,0,14,0" FontSize="12"/>
+            <Border Width="14" Height="14" Background="#EDF0F0" BorderBrush="#C5D6D8" BorderThickness="1" Margin="0,0,4,0"/>
+            <TextBlock Text="Врач не принимает" FontSize="12"/>
+        </WrapPanel>
+
+        <!-- Сетка: сверху врачи, слева время, внутри записи (шаг 15 минут) -->
+        <Border Grid.Row="2" BorderBrush="#C5D6D8" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="62"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="58"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Background="{StaticResource PrimaryBrush}">
+                    <TextBlock Text="Время" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <ScrollViewer x:Name="HeaderScroll" Grid.Column="1" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                    <Canvas x:Name="HeaderCanvas" Height="58" Background="{StaticResource PrimaryBrush}"/>
+                </ScrollViewer>
+                <ScrollViewer x:Name="TimeScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                    <Canvas x:Name="TimeCanvas" Width="62" Background="White"/>
+                </ScrollViewer>
+                <ScrollViewer x:Name="BodyScroll" Grid.Row="1" Grid.Column="1"
+                              HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                              ScrollChanged="BodyScroll_ScrollChanged" SizeChanged="BodyScroll_SizeChanged">
+                    <Canvas x:Name="BodyCanvas" Background="Transparent" Cursor="Cross"
+                            MouseLeftButtonDown="Body_MouseLeftButtonDown"
+                            MouseMove="Body_MouseMove"
+                            MouseLeftButtonUp="Body_MouseLeftButtonUp"/>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <TextBlock x:Name="HintText" Grid.Row="3" Margin="0,8,0,0" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+    </Grid>
+</UserControl>

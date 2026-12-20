@@ -1,0 +1,30 @@
+<Window x:Class="ClinicManager.Dialogs.SlotDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Запись на приём" Width="520" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <StackPanel Margin="20">
+        <Border Background="{StaticResource PrimaryLightBrush}" Padding="10" CornerRadius="4" Margin="0,0,0,12">
+            <TextBlock x:Name="InfoText" TextWrapping="Wrap"/>
+        </Border>
+
+        <TextBlock Text="Пациент *"/>
+        <ComboBox x:Name="PatientBox" Margin="0,2,0,8" IsEditable="True" IsTextSearchEnabled="True"
+                  TextSearch.TextPath="Display" DisplayMemberPath="Display"/>
+
+        <TextBlock Text="Услуга *"/>
+        <ComboBox x:Name="ServiceBox" Margin="0,2,0,8" DisplayMemberPath="Display" SelectionChanged="Selection_Changed"/>
+
+        <TextBlock Text="Время начала *"/>
+        <ComboBox x:Name="TimeBox" Margin="0,2,0,4" SelectionChanged="Selection_Changed"/>
+        <TextBlock x:Name="TimeHint" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,0,0,8" TextWrapping="Wrap"/>
+
+        <TextBlock Text="Комментарий пациента (жалобы, пожелания)"/>
+        <TextBox x:Name="CommentBox" Margin="0,2,0,16" MaxLength="300" TextWrapping="Wrap" AcceptsReturn="True" Height="56"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Записать" IsDefault="True" Click="SaveButton_Click"/>
+            <Button Content="Отмена" IsCancel="True" Margin="0" Style="{StaticResource LightButton}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
