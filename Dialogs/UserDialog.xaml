@@ -1,0 +1,27 @@
+<Window x:Class="ClinicManager.Dialogs.UserDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Пользователь" Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <StackPanel Margin="20">
+        <TextBlock Text="ФИО *"/>
+        <TextBox x:Name="FullNameBox" Margin="0,2,0,8" MaxLength="100"/>
+        <TextBlock Text="Логин * (буквы, цифры, символы . _ -)"/>
+        <TextBox x:Name="LoginBox" Margin="0,2,0,8" MaxLength="50"/>
+        <TextBlock Text="Роль *"/>
+        <ComboBox x:Name="RoleBox" Margin="0,2,0,8" DisplayMemberPath="RoleName" SelectionChanged="RoleBox_SelectionChanged"/>
+        <StackPanel x:Name="DoctorPanel" Visibility="Collapsed">
+            <TextBlock Text="Карточка врача * (к ней привязывается учётная запись)"/>
+            <ComboBox x:Name="DoctorBox" Margin="0,2,0,8" DisplayMemberPath="ListName"/>
+        </StackPanel>
+        <TextBlock x:Name="PasswordLabel" Text="Пароль *"/>
+        <PasswordBox x:Name="PasswordBox" Height="30" Padding="4,3" VerticalContentAlignment="Center" Margin="0,2,0,8"/>
+        <TextBlock Text="Повтор пароля"/>
+        <PasswordBox x:Name="Password2Box" Height="30" Padding="4,3" VerticalContentAlignment="Center" Margin="0,2,0,8"/>
+        <CheckBox x:Name="ActiveBox" Content="Учётная запись активна (может входить в систему)" IsChecked="True" Margin="0,4,0,16"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сохранить" IsDefault="True" Click="SaveButton_Click"/>
+            <Button Content="Отмена" IsCancel="True" Margin="0" Style="{StaticResource LightButton}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

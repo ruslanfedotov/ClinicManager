@@ -1,5 +1,6 @@
 using System.Windows;
 using ClinicManager.Data;
+using ClinicManager.Dialogs;
 using ClinicManager.Helpers;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,6 +12,18 @@ public partial class LoginWindow : Window
     {
         InitializeComponent();
         LoginBox.Focus();
+    }
+
+    private void RegisterButton_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new RegisterDialog { Owner = this };
+        if (dialog.ShowDialog() == true)
+        {
+            LoginBox.Text = dialog.CreatedLogin;
+            PasswordBox.Clear();
+            PasswordBox.Focus();
+            Msg.Info("Учётная запись создана. Введите пароль и нажмите «Войти».", "Регистрация завершена");
+        }
     }
 
     private void LoginButton_Click(object sender, RoutedEventArgs e)

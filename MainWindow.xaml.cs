@@ -29,6 +29,7 @@ public partial class MainWindow : Window
         if (Session.IsAdmin)
         {
             AddTab("Отчёты", new ReportsView());
+            AddTab("Пользователи", new UsersView());
         }
     }
 
